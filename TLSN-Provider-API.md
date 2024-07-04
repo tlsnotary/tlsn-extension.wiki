@@ -120,7 +120,7 @@ const proof = await client.notarize(
 );
 ```
 
-## Screenshot
+#### Screenshot
 ![Screenshot 2024-07-04 at 2 54 48 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/8d525e29-c99a-4df4-a270-f31d3782bc0a)
 
 ### `client.installPlugin(url, metadata)`
@@ -141,7 +141,7 @@ const pluginId = await client.installPlugin(
 );
 ```
 
-## Screenshot
+#### Screenshot
 ![Screenshot 2024-07-04 at 3 05 54 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/a372ad8d-b4ef-4b48-a834-811b2dce2703)
 
 ### `client.getPlugins(url, origin, metadata)`
@@ -200,5 +200,5 @@ type ProofData = {
 const plugin = await client.runPlugin("6931d2ad63340d3a1fb1a5c1e3f4454c5a518164d6de5ad272e744832355ee02");
 ```
 
-## Screenshot
+#### Screenshot
 ![Screenshot 2024-07-04 at 3 24 09 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/1ec7f249-9699-4e81-a4c5-d83b3b328119)
