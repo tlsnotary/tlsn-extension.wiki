@@ -60,7 +60,7 @@ This method is used to request full data of a specific proof id.
 1. `id`: id of a proof
 
 #### Returns
-A promise that resolves to the proof data.
+A promise that resolves to the proof data or null.
 ```ts
 type ProofData = {
   notaryUrl: string;
@@ -74,3 +74,51 @@ const proof = await client.getProof('FE512M1.72007336176400000000000000000000');
 ```
 #### Screenshot
 ![Screenshot 2024-07-04 at 2 44 00 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/08c0b891-f1de-498e-a8cd-907ca1d12d7f)
+
+### `client.notarize(url, requestOptions, proofConfig)`
+This method is used to request notarization of a request.
+
+#### Parameters
+1. `url`: url of the request
+2. `requestOptions`: An object containing the following:
+    1. `method`: `GET`, `POST`, `PUT`, etc
+    2. `headers`: a map of headers
+    3. `body`: string content of the request body
+3. `proofConfig`: An object containing the following:
+    1. `notaryUrl`: url of the notary (default to the extension setting)
+    2. `websocketProxyUrl`: url of the websocket proxy (default to extension setting)
+    3. `maxSentData`: Max Sent Data allowed (default to extension setting)
+    4. `maxRecvData` Max Recv Data allowed (default to extension setting)
+    5. `maxTranscriptSize`: Max transcript size allowed  (default to extension setting)
+    6. `metadata`: a object of metadata
+
+#### Returns
+A promise that resolves to the proof data.
+```ts
+type ProofData = {
+  notaryUrl: string;
+  session: Session; // https://github.com/tlsnotary/tlsn-js/blob/main/src/types.ts#L7-L11;
+  substrings: Substrings; // https://github.com/tlsnotary/tlsn-js/blob/main/src/types.ts#L73-L76
+}
+```
+#### Example
+```ts
+const proof = await client.notarize(
+  'https://swapi.dev/api/planets/9',
+  {
+    method: 'get',
+    headers: {
+      "Accept": "application/json",
+      "Accept-Encoding": "identity",
+      "Connection": "close",
+      "Cookie": "csrftoken=blahblahblah",
+    }
+  },
+  {
+    metadata: {id: 'test-1'},
+  }
+);
+```
+
+## Screenshot
+![Screenshot 2024-07-04 at 2 54 48 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/8d525e29-c99a-4df4-a270-f31d3782bc0a)
