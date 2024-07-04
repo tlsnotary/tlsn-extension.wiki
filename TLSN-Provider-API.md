@@ -178,3 +178,27 @@ const plugin = await client.getPlugins('**', 'https://swapi.dev', {id: 'demo-plu
 
 ## Screenshot
 ![Screenshot 2024-07-04 at 3 23 14 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/df86490b-60a1-4b6b-a324-fa29a4b2bdae)
+
+### `client.runPlugin(id)`
+This method is used to request execution of a plugin.
+
+#### Parameters
+1. `id`: id of a plugin
+
+#### Returns
+A promise that resolves to the proof data.
+```ts
+type ProofData = {
+  notaryUrl: string;
+  session: Session; // https://github.com/tlsnotary/tlsn-js/blob/main/src/types.ts#L7-L11;
+  substrings: Substrings; // https://github.com/tlsnotary/tlsn-js/blob/main/src/types.ts#L73-L76
+}
+```
+
+#### Example
+```ts
+const plugin = await client.runPlugin("6931d2ad63340d3a1fb1a5c1e3f4454c5a518164d6de5ad272e744832355ee02");
+```
+
+## Screenshot
+![Screenshot 2024-07-04 at 3 24 09 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/1ec7f249-9699-4e81-a4c5-d83b3b328119)
