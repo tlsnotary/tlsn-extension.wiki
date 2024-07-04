@@ -122,3 +122,59 @@ const proof = await client.notarize(
 
 ## Screenshot
 ![Screenshot 2024-07-04 at 2 54 48 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/8d525e29-c99a-4df4-a270-f31d3782bc0a)
+
+### `client.installPlugin(url, metadata)`
+This method is used to request installation of a plugin.
+
+#### Parameters
+1. `url`: url to the plugin wasm file
+2. `metadata`: a object of metadata about the plugin
+
+#### Returns
+A promise that resolves to plugin id.
+
+#### Example
+```ts
+const pluginId = await client.installPlugin(
+  'https://github.com/tlsnotary/tlsn-extension/raw/main/plugins/twitter_profile/index.wasm',
+  { id: 'demo-plugin-1' }
+);
+```
+
+## Screenshot
+![Screenshot 2024-07-04 at 3 05 54 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/a372ad8d-b4ef-4b48-a834-811b2dce2703)
+
+### `client.getPlugins(url, origin, metadata)`
+This method is used to request installation of a plugin.
+
+#### Parameters
+1. `url`: a glob pattern matching url to the plugin wasm file
+2. `origin`: a glob pattern matching origin that request installation of the plugin
+3. `metadata`: a object of glob patterns matching metadata about the plugin
+
+#### Returns
+A promise that resolves to plugin config.
+
+```ts
+type PluginConfig = {
+  hash: string;
+  title: string;
+  description: string;
+  icon?: string;
+  steps?: StepConfig[];
+  hostFunctions?: string[];
+  cookies?: string[];
+  headers?: string[];
+  requests: { method: string; url: string }[];
+  notaryUrls?: string[];
+  proxyUrls?: string[];
+};
+```
+
+#### Example
+```ts
+const plugin = await client.getPlugins('**', 'https://swapi.dev', {id: 'demo-plugin-1'});
+```
+
+## Screenshot
+![Screenshot 2024-07-04 at 3 23 14 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/df86490b-60a1-4b6b-a324-fa29a4b2bdae)
