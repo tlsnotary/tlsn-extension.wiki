@@ -52,3 +52,25 @@ const proofs = await client.getHistory('*', '**', {id: '0x1234567890'});
 
 #### Screenshot
 ![Screenshot 2024-07-04 at 2 41 56 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/91d01b10-9887-43e9-b6b9-9538c27d355f)
+
+### `client.getProof(id)`
+This method is used to request full data of a specific proof id.
+
+#### Parameters
+1. `id`: id of a proof
+
+#### Returns
+A promise that resolves to the proof data.
+```ts
+type ProofData = {
+  notaryUrl: string;
+  session: Session; // https://github.com/tlsnotary/tlsn-js/blob/main/src/types.ts#L7-L11;
+  substrings: Substrings; // https://github.com/tlsnotary/tlsn-js/blob/main/src/types.ts#L73-L76
+}
+```
+#### Example
+```ts
+const proof = await client.getProof('FE512M1.72007336176400000000000000000000');
+```
+#### Screenshot
+![Screenshot 2024-07-04 at 2 44 00 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/08c0b891-f1de-498e-a8cd-907ca1d12d7f)
