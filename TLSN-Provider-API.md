@@ -176,7 +176,7 @@ type PluginConfig = {
 const plugin = await client.getPlugins('**', 'https://swapi.dev', {id: 'demo-plugin-1'});
 ```
 
-## Screenshot
+#### Screenshot
 ![Screenshot 2024-07-04 at 3 23 14 PM](https://github.com/tlsnotary/tlsn-extension/assets/87639218/df86490b-60a1-4b6b-a324-fa29a4b2bdae)
 
 ### `client.runPlugin(id)`
