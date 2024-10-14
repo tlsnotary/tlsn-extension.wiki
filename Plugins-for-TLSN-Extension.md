@@ -26,6 +26,8 @@ A plugin must include a configuration JSON file that describe its behavior and p
   "hostFunctions": ["redirect", "notarize"],  // the plugin will have access to this array of host functions
   "cookies": ["api.x.com"],                   // the plugin will have access to all cookies cached by the extension from these hosts
   "headers": ["api.x.com"],                   // the plugin will have access to all headers cached by the extension from these hosts
+  "localStorage": ["x.com"],                  // the plugin will have access to all local storage cached by the extension from these hosts
+  "sessionStorage": ["x.com"],                // the plugin will have access to all session storage cached by the extension from these hosts
   "requests": RequestObject[],                // list of requests that the plugin is allowed to make
   "notaryUrls": ["https://my-notary.dev"],    // list of notary that the plugin is allowed to use
   "proxyUrls": ["https://my-proxy.dev"],      // list of websocket proxy that the plugin is allowed to use
